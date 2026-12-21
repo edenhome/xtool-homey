@@ -1,0 +1,14 @@
+<header class="homey-header"><h1 class="homey-title">Connect your F2 Ultra UV</h1>
+<p class="homey-subtitle">Power on the laser. If the machine requests pairing, confirm on the machine while it is idle.</p></header>
+<form id="connect"><label class="homey-form-label" for="ip">Laser IP address</label>
+<input class="homey-form-input" required id="ip" placeholder="192.168.1.100">
+<p id="message" role="status"></p><button class="homey-button-primary-full" id="go">Check connection</button></form>
+<script>
+const el=id=>document.getElementById(id);
+el('connect').onsubmit=async e=>{
+  e.preventDefault();el('go').disabled=true;el('message').textContent='Reading laser status…';
+  try{await Homey.emit('check',el('ip').value.trim());await Homey.showView('list');}
+  catch(err){el('message').textContent=err.message||String(err);}
+  finally{el('go').disabled=false;}
+};
+</script>

@@ -1,0 +1,251 @@
+{
+  "id": "com.miac.xtool",
+  "version": "0.1.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "xTool Laser Monitor"
+  },
+  "description": {
+    "en": "Follow laser jobs and automate workshop extraction."
+  },
+  "category": [
+    "appliances"
+  ],
+  "brandColor": "#006F74",
+  "author": {
+    "name": "Soeren Holm"
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "drivers": [
+    {
+      "id": "laser",
+      "name": {
+        "en": "F2 Ultra UV"
+      },
+      "class": "other",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "laser_state",
+        "extraction_needed"
+      ],
+      "images": {
+        "small": "/drivers/laser/assets/images/small.png",
+        "large": "/drivers/laser/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "address"
+        },
+        {
+          "id": "list",
+          "template": "list_devices",
+          "navigation": {
+            "prev": "address",
+            "next": "add"
+          }
+        },
+        {
+          "id": "add",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "delay",
+          "type": "number",
+          "label": {
+            "en": "Extraction run-on (seconds)"
+          },
+          "value": 60,
+          "min": 5,
+          "max": 900,
+          "step": 1
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "laser_state": {
+      "type": "string",
+      "title": {
+        "en": "Laser status"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "extraction_needed": {
+      "type": "boolean",
+      "title": {
+        "en": "Extraction needed"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "extract_on",
+        "title": {
+          "en": "Extraction is needed"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "extract_off",
+        "title": {
+          "en": "Extraction run-on has finished"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "ready",
+        "title": {
+          "en": "A job is ready"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "running",
+        "title": {
+          "en": "A job starts or resumes"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "paused",
+        "title": {
+          "en": "A job is paused"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "finished",
+        "title": {
+          "en": "A job finishes"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "error",
+        "title": {
+          "en": "The laser reports an error"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "offline",
+        "title": {
+          "en": "The laser goes offline"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "online",
+        "title": {
+          "en": "The laser reconnects"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "needed",
+        "title": {
+          "en": "Extraction !{{is|is not}} needed"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "connected",
+        "title": {
+          "en": "The laser !{{is|is not}} connected"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      }
+    ]
+  }
+}

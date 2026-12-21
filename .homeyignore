@@ -1,0 +1,6 @@
+test/
+scripts/
+.git/
+*.log
+*.tgz
+.env

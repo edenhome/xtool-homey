@@ -1,0 +1,1 @@
+Monitor an xTool F2 Ultra UV over your local network and use Homey Flows to request workshop extraction during jobs. Choose how long to keep the fan running afterwards. Requires a separate Homey-controlled switch and two Flows. This independent app is for monitoring only. Always verify airflow before operation. Network automation cannot replace safety controls.
