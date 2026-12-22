@@ -3,3 +3,21 @@ node_modules/
 *.log
 .env
 *.tgz
+
+# Local credentials, pairing data and diagnostic files
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.token
+credentials*.json
+secrets*.json
+auth.json
+pairing*.json
+.homey/
+*.har
+*.pcap*

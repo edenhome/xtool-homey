@@ -1,6 +1,6 @@
 {
   "id": "com.miac.xtool",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -41,7 +41,16 @@
       ],
       "capabilities": [
         "laser_state",
-        "extraction_needed"
+        "extraction_needed",
+        "cpu_temperature",
+        "uv_ready",
+        "alarm_active",
+        "alarm_detail",
+        "job_id",
+        "online_jobs",
+        "offline_jobs",
+        "firmware_version",
+        "connected_accessories"
       ],
       "images": {
         "small": "/drivers/laser/assets/images/small.png",
@@ -93,6 +102,96 @@
       "type": "boolean",
       "title": {
         "en": "Extraction needed"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "cpu_temperature": {
+      "type": "number",
+      "title": {
+        "en": "CPU temperature"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 1,
+      "insights": true,
+      "units": {
+        "en": "°C"
+      }
+    },
+    "uv_ready": {
+      "type": "boolean",
+      "title": {
+        "en": "UV laser ready"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "alarm_active": {
+      "type": "boolean",
+      "title": {
+        "en": "Active alarm"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "alarm_detail": {
+      "type": "string",
+      "title": {
+        "en": "Alarm details"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "job_id": {
+      "type": "string",
+      "title": {
+        "en": "Current job ID"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "online_jobs": {
+      "type": "number",
+      "title": {
+        "en": "Online job count"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": true
+    },
+    "offline_jobs": {
+      "type": "number",
+      "title": {
+        "en": "Offline job count"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": true
+    },
+    "firmware_version": {
+      "type": "string",
+      "title": {
+        "en": "Firmware version"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "connected_accessories": {
+      "type": "string",
+      "title": {
+        "en": "Connected accessories"
       },
       "getable": true,
       "setable": false,
@@ -177,6 +276,15 @@
             "type": "device",
             "filter": "driver_id=laser"
           }
+        ],
+        "tokens": [
+          {
+            "name": "job_id",
+            "type": "string",
+            "title": {
+              "en": "Job ID"
+            }
+          }
         ]
       },
       {
@@ -217,6 +325,230 @@
             "filter": "driver_id=laser"
           }
         ]
+      },
+      {
+        "id": "cpu_temperature_changed",
+        "title": {
+          "en": "The CPU temperature changes"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "CPU temperature"
+            }
+          }
+        ]
+      },
+      {
+        "id": "alarm_detail_changed",
+        "title": {
+          "en": "The alarm details change"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "string",
+            "title": {
+              "en": "Alarm details"
+            }
+          }
+        ]
+      },
+      {
+        "id": "job_id_changed",
+        "title": {
+          "en": "The current job ID changes"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "string",
+            "title": {
+              "en": "Current job ID"
+            }
+          }
+        ]
+      },
+      {
+        "id": "online_jobs_changed",
+        "title": {
+          "en": "The online job count changes"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Online job count"
+            }
+          }
+        ]
+      },
+      {
+        "id": "offline_jobs_changed",
+        "title": {
+          "en": "The offline job count changes"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Offline job count"
+            }
+          }
+        ]
+      },
+      {
+        "id": "firmware_version_changed",
+        "title": {
+          "en": "The firmware version changes"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "string",
+            "title": {
+              "en": "Firmware version"
+            }
+          }
+        ]
+      },
+      {
+        "id": "connected_accessories_changed",
+        "title": {
+          "en": "The connected accessories change"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "string",
+            "title": {
+              "en": "Connected accessories"
+            }
+          }
+        ]
+      },
+      {
+        "id": "alarm_on",
+        "title": {
+          "en": "An alarm becomes active"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "alarm",
+            "type": "string",
+            "title": {
+              "en": "Alarm details"
+            }
+          }
+        ]
+      },
+      {
+        "id": "alarm_clear",
+        "title": {
+          "en": "All alarms clear"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "alarm",
+            "type": "string",
+            "title": {
+              "en": "Alarm details"
+            }
+          }
+        ]
+      },
+      {
+        "id": "uv_on",
+        "title": {
+          "en": "The UV laser becomes ready"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "uv_off",
+        "title": {
+          "en": "The UV laser is no longer ready"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
       }
     ],
     "conditions": [
@@ -245,6 +577,58 @@
             "filter": "driver_id=laser"
           }
         ]
+      },
+      {
+        "id": "alarm_active",
+        "title": {
+          "en": "An alarm !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "uv_ready",
+        "title": {
+          "en": "The UV laser !{{is|is not}} ready"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          }
+        ]
+      },
+      {
+        "id": "cpu_temperature",
+        "title": {
+          "en": "CPU temperature !{{is|is not}} above the threshold"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=laser"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "min": -50,
+            "max": 180,
+            "step": 0.1
+          }
+        ],
+        "titleFormatted": {
+          "en": "CPU temperature !{{is|is not}} above [[threshold]] °C"
+        }
       }
     ]
   }

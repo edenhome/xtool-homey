@@ -21,3 +21,13 @@ Ready, running and paused request extraction. Confirmed idle, finished, cancelle
 ## Development
 
 The tests use loopback ports 8080 and 28900 and OpenSSL (Git for Windows or PATH). Protocol reference [thecodingdad/ha-xtool](https://github.com/thecodingdad/ha-xtool) revision b9ed34e, MIT, see THIRD_PARTY_LICENSE.txt. No xTool cloud login required. Independent of xTool and Athom.
+
+## Version 0.2.0
+
+Existing paired devices receive the nine additional sensors on startup. These use F2 Ultra UV V2 data. Missing fields stay unknown or show their last reported value. Check connection before using readings. CPU temperature assumes millidegrees for large values. It measures the controller, not the laser tube. Online and offline counts are the firmware counters.
+
+The app samples current alarms, task ID and temperature with runtime status. UV readiness refreshes about every 6 seconds, counters every 30 seconds and after completion, firmware and accessory names every minute. Optional requests back off after errors. Alarm and UV conditions require recent values. The completion trigger carries the last observed job ID or Unknown if no ID was captured. The UV ready signal differs from a job being ready. No operating commands are sent.
+
+## Credentials
+
+Pairing tokens are stored on Homey. Do not commit device exports, captured traffic or local configuration. The guest handshake uses the public socketFirstMessageCode described in the [protocol reference](https://github.com/thecodingdad/ha-xtool/blob/b9ed34e/docs/PROTOCOL.md). It is shared by clients and does not identify your machine or account.

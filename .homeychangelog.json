@@ -1,1 +1,8 @@
-{"0.1.0":{"en":"Initial local laser monitoring and extraction Flows."}}
+{
+  "0.1.0": {
+    "en": "Initial local laser monitoring and extraction Flows."
+  },
+  "0.2.0": {
+    "en": "Adds CPU temperature, UV readiness, alarms, job counters and ID, firmware, accessories and monitoring Flow cards."
+  }
+}
